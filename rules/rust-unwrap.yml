@@ -1,0 +1,19 @@
+# `.unwrap()` panics on the error path. In library and application code that is
+# a crash waiting for the wrong input; in tests it is idiomatic and fine, which
+# is what `exclude_paths` is for.
+#
+# The honest caveat: this is a *path* filter, not a semantic one. It will not
+# spot an inline `#[cfg(test)] mod tests` block inside a source file, because
+# nodeseek matches syntax, not configuration. See the limitations section of the
+# README.
+id: rust-no-unwrap
+language: rust
+pattern: $EXPR.unwrap()
+message: "`.unwrap()` panics on Err/None; prefer `?` or `.expect(\"why\")`"
+severity: error
+fix: '$EXPR.expect("explain why this cannot fail")'
+note: "Tests are excluded by path; see exclude_paths."
+exclude_paths:
+  - "**/tests/**"
+  - "**/*_test.rs"
+  - "**/benches/**"

@@ -1,0 +1,8 @@
+---
+source: crates/nodeseek-core/tests/snapshots.rs
+expression: "render_matches(\"$X.unwrap()\", Language::Rust, RUST)"
+---
+2:13 .. 2:32  "fetch(\"x\").unwrap()"
+    $X        "fetch(\"x\")"
+3:13 .. 7:14  "fetch(\n        // a comment, invisible to the matcher\n        \"y\",\n    )\n    .unwrap()"
+    $X        "fetch(\n        // a comment, invisible to the matcher\n        \"y\",\n    )"

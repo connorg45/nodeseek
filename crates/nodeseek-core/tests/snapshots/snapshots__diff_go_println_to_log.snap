@@ -1,0 +1,15 @@
+---
+source: crates/nodeseek-core/tests/snapshots.rs
+expression: "render_diff(\"fmt.Println($$$ARGS)\", \"log.Println($$$ARGS)\", Language::Go, GO)"
+---
+--- before
++++ after
+@@ -3,4 +3,4 @@
+ func run(id string) {
+-	fmt.Println("start", id)
+-	fmt.Println()
++	log.Println("start", id)
++	log.Println()
+ }
+
+[applied 2 edits, skipped 0 overlaps]

@@ -1,0 +1,88 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+  RUSTFLAGS: -D warnings
+
+jobs:
+  lint:
+    name: fmt + clippy
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7
+      - uses: dtolnay/rust-toolchain@4be7066ada62dd38de10e7b70166bc74ed198c30 # stable
+        with:
+          toolchain: stable
+          components: rustfmt, clippy
+      - uses: Swatinem/rust-cache@e18b497796c12c097a38f9edb9d0641fb99eee32 # v2
+      - name: cargo fmt --check
+        run: cargo fmt --all -- --check
+      - name: cargo clippy
+        run: cargo clippy --all-targets --workspace -- -D warnings
+
+  test:
+    name: test (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    steps:
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7
+      - uses: dtolnay/rust-toolchain@4be7066ada62dd38de10e7b70166bc74ed198c30 # stable
+        with:
+          toolchain: stable
+      - uses: Swatinem/rust-cache@e18b497796c12c097a38f9edb9d0641fb99eee32 # v2
+      - name: cargo test
+        run: cargo test --workspace --all-targets
+      # --all-targets skips doctests, and the crate-level example in
+      # nodeseek-core is a doctest worth keeping honest.
+      - name: cargo test --doc
+        run: cargo test --workspace --doc
+
+  build:
+    name: release build (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    steps:
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7
+      - uses: dtolnay/rust-toolchain@4be7066ada62dd38de10e7b70166bc74ed198c30 # stable
+        with:
+          toolchain: stable
+      - uses: Swatinem/rust-cache@e18b497796c12c097a38f9edb9d0641fb99eee32 # v2
+      - name: cargo build --release
+        run: cargo build --release --workspace
+
+      # Dogfooding: nodeseek must lint its own source clean, including its own
+      # rule against `.unwrap()`. If this fails, either the code regressed or
+      # the engine did.
+      - name: NodeSeek scans itself
+        run: ./target/release/nodeseek scan -r rules/ crates/
+
+      # And the Quickstart commands in the README must actually work.
+      - name: README quickstart still works
+        shell: bash
+        run: |
+          set -euo pipefail
+          ./target/release/nodeseek search -p '$X.unwrap()' tests/fixtures/rust
+          ./target/release/nodeseek search -p 'fmt.Println($$$ARGS)' tests/fixtures/go
+          ./target/release/nodeseek parse tests/fixtures/rust/service.rs > /dev/null
+          ./target/release/nodeseek languages
+          ./target/release/nodeseek completions bash > /dev/null
+          # --fix without --write is a dry run and must not dirty the tree.
+          ./target/release/nodeseek scan -r rules/ tests/fixtures/go --fix > /dev/null
+          git diff --exit-code -- tests/fixtures
+          # scan exits 1 on the fixtures' error-severity findings, by design.
+          ./target/release/nodeseek scan -r rules/ tests/fixtures && rc=$? || rc=$?
+          test "$rc" -eq 1

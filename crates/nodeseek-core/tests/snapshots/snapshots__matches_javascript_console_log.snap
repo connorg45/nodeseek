@@ -1,0 +1,10 @@
+---
+source: crates/nodeseek-core/tests/snapshots.rs
+expression: "render_matches(\"console.log($$$ARGS)\", Language::JavaScript, JAVASCRIPT)"
+---
+2:3 .. 2:22  "console.log(\"a\", 1)"
+    $ARGS     "\"a\", 1"
+3:3 .. 3:16  "console.log()"
+    $ARGS     ""
+7:5 .. 7:21  "console.log(err)"
+    $ARGS     "err"

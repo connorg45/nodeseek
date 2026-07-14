@@ -1,0 +1,6 @@
+---
+source: crates/nodeseek-core/tests/snapshots.rs
+expression: "render_matches(\"except:\\n    $$$BODY\", Language::Python, PYTHON)"
+---
+4:5 .. 6:20  "except:\n        print(\"failed\", path)\n        return None"
+    $BODY     "print(\"failed\", path)\n        return None"

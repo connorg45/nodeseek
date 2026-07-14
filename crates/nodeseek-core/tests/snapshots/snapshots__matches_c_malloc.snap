@@ -1,0 +1,8 @@
+---
+source: crates/nodeseek-core/tests/snapshots.rs
+expression: "render_matches(\"malloc($SIZE)\", Language::C, C)"
+---
+2:15 .. 2:25  "malloc(10)"
+    $SIZE     "10"
+3:15 .. 3:31  "malloc(size * 2)"
+    $SIZE     "size * 2"

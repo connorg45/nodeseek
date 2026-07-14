@@ -1,0 +1,16 @@
+# `fmt.Println` writes to stdout with no level, no fields, and no way to turn it
+# off. Fine in `package main`; in a library it is debug output someone forgot to
+# delete.
+#
+# Path-excluding `main.go` is an approximation of "non-main packages": nodeseek reads
+# syntax, not package clauses.
+id: go-no-fmt-println
+language: go
+pattern: fmt.Println($$$ARGS)
+message: "`fmt.Println` in a library package; use a logger"
+severity: warning
+fix: log.Println($$$ARGS)
+note: "Excluded in main.go, where printing to stdout is the point."
+exclude_paths:
+  - "**/main.go"
+  - "**/cmd/**"

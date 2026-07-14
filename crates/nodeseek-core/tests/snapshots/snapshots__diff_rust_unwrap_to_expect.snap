@@ -1,0 +1,19 @@
+---
+source: crates/nodeseek-core/tests/snapshots.rs
+expression: "render_diff(\"$X.unwrap()\", r#\"$X.expect(\"checked\")\"#, Language::Rust, RUST)"
+---
+--- before
++++ after
+@@ -1,3 +1,3 @@
+ fn main() {
+-    let a = fetch("x").unwrap();
++    let a = fetch("x").expect("checked");
+     let b = fetch(
+@@ -5,4 +5,3 @@
+         "y",
+-    )
+-    .unwrap();
++    ).expect("checked");
+     println!("{a} {b}");
+
+[applied 2 edits, skipped 0 overlaps]

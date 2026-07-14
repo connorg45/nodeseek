@@ -1,0 +1,6 @@
+---
+source: crates/nodeseek-core/tests/snapshots.rs
+expression: "render_matches(\"System.out.println($$$ARGS)\", Language::Java, JAVA)"
+---
+3:9 .. 3:44  "System.out.println(\"adding \" + row)"
+    $ARGS     "\"adding \" + row"

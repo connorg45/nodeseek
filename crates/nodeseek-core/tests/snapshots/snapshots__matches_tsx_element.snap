@@ -1,0 +1,6 @@
+---
+source: crates/nodeseek-core/tests/snapshots.rs
+expression: "render_matches(\"<div className=\\\"panel\\\">{$$$KIDS}</div>\", Language::Tsx, TSX)"
+---
+2:10 .. 2:46  "<div className=\"panel\">{title}</div>"
+    $KIDS     "title"

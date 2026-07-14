@@ -1,0 +1,6 @@
+---
+source: crates/nodeseek-core/tests/snapshots.rs
+expression: "render_matches(\"$X!\", Language::TypeScript, TYPESCRIPT)"
+---
+2:10 .. 2:24  "items.get(id)!"
+    $X        "items.get(id)"

@@ -1,0 +1,20 @@
+---
+source: crates/nodeseek-core/tests/snapshots.rs
+expression: "render_diff(\"console.log($$$ARGS)\", \"logger.debug($$$ARGS)\",\nLanguage::JavaScript, JAVASCRIPT)"
+---
+--- before
++++ after
+@@ -1,4 +1,4 @@
+ function main() {
+-  console.log("a", 1);
+-  console.log();
++  logger.debug("a", 1);
++  logger.debug();
+   try {
+@@ -6,3 +6,3 @@
+   } catch (err) {
+-    console.log(err);
++    logger.debug(err);
+   }
+
+[applied 3 edits, skipped 0 overlaps]

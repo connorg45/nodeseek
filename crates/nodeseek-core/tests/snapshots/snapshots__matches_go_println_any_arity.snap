@@ -1,0 +1,8 @@
+---
+source: crates/nodeseek-core/tests/snapshots.rs
+expression: "render_matches(\"fmt.Println($$$ARGS)\", Language::Go, GO)"
+---
+4:2 .. 4:26  "fmt.Println(\"start\", id)"
+    $ARGS     "\"start\", id"
+5:2 .. 5:15  "fmt.Println()"
+    $ARGS     ""

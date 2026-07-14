@@ -1,0 +1,13 @@
+# A bare `except:` catches everything, including KeyboardInterrupt and
+# SystemExit, so Ctrl-C stops working and real bugs get swallowed.
+#
+# Note the block scalar: an unquoted YAML value containing `: ` would parse as a
+# mapping, not a string.
+id: python-no-bare-except
+language: python
+pattern: |
+  except:
+      $$$BODY
+message: "bare `except:` also catches KeyboardInterrupt and SystemExit; catch `Exception` instead"
+severity: error
+note: "Use `except Exception:` if you really do want to catch every error."

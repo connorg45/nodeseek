@@ -1,0 +1,23 @@
+version: 2
+
+updates:
+  - package-ecosystem: cargo
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 10
+    groups:
+      # tree-sitter core and the grammar crates are ABI-coupled through
+      # `tree-sitter-language`. Bumping them together means CI verifies the
+      # whole set at once rather than one grammar at a time.
+      tree-sitter:
+        patterns:
+          - "tree-sitter"
+          - "tree-sitter-*"
+      dev-dependencies:
+        dependency-type: development
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly

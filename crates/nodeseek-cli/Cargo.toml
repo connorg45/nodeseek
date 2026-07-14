@@ -1,0 +1,32 @@
+[package]
+name = "nodeseek-cli"
+description = "Structural code search and rewrite CLI, powered by tree-sitter."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+
+[[bin]]
+name = "nodeseek"
+path = "src/main.rs"
+
+[dependencies]
+nodeseek-core = { path = "../nodeseek-core", version = "0.1.0" }
+
+clap.workspace = true
+clap_complete.workspace = true
+ignore.workspace = true
+rayon.workspace = true
+owo-colors.workspace = true
+serde = { workspace = true }
+serde_json.workspace = true
+similar.workspace = true
+tree-sitter.workspace = true
+
+[dev-dependencies]
+assert_cmd.workspace = true
+predicates.workspace = true
+tempfile.workspace = true
+insta.workspace = true
